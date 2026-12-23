@@ -1,12 +1,18 @@
 diff --git a/src/components/config/SysCogSecurity.vue b/src/components/config/SysCogSecurity.vue
-index 623b1aa..3201e62 100644
+index 2f647a6..7967ed5 100644
 --- a/src/components/config/SysCogSecurity.vue
 +++ b/src/components/config/SysCogSecurity.vue
-@@ -142,2 +142,3 @@
+@@ -140,6 +140,7 @@
+                     <el-select v-model="uploadSettings.moderate.channel" :placeholder="$t('sysSecurity.reviewChannelPlaceholder')">
+                         <el-option label="moderatecontent.com" value="moderatecontent.com"></el-option>
                          <el-option label="nsfwjs" value="nsfwjs"></el-option>
 +                        <el-option label="Sightengine" value="sightengine"></el-option>
                      </el-select>
-@@ -150,2 +151,13 @@
+                 </el-form-item>
+                 <el-form-item v-if="uploadSettings.moderate.channel === 'moderatecontent.com'" :label="$t('sysSecurity.apiKey')">
+@@ -148,6 +149,17 @@
+                 <el-form-item v-if="uploadSettings.moderate.channel === 'nsfwjs'" :label="$t('sysSecurity.apiPath')">
+                     <el-input v-model="uploadSettings.moderate.nsfwApiPath" placeholder="https://nsfwjs.your.domain"/>
                  </el-form-item>
 +                <template v-if="uploadSettings.moderate.channel === 'sightengine'">
 +                    <el-form-item :label="$t('sysSecurity.apiUser')">
@@ -20,33 +26,47 @@ index 623b1aa..3201e62 100644
 +                    </el-form-item>
 +                </template>
              </el-form>
+ 
+             <h4 class="second-title">{{ $t('sysSecurity.uploadIpManagement') }}
 diff --git a/src/locales/en.json b/src/locales/en.json
-index d38842a..0ea2e3f 100644
+index b8bbf21..c49becd 100644
 --- a/src/locales/en.json
 +++ b/src/locales/en.json
-@@ -693,3 +693,3 @@
+@@ -733,12 +733,15 @@
+     "adminPassword": "Password",
+     "apiTokenManagement": "API Token Management",
      "imageReview": "Image Review",
 -    "imageReviewTooltip": "Only applies to non-chunked uploads, supports nsfwjs and moderatecontent.com channels",
 +    "imageReviewTooltip": "Only applies to non-chunked uploads, supports nsfwjs, moderatecontent.com, and Sightengine channels",
      "enableReview": "Enable Review",
-@@ -699,2 +699,5 @@
+     "reviewChannel": "Review Channel",
+     "reviewChannelPlaceholder": "Select review channel",
+     "apiKey": "API Key",
      "apiPath": "API Path",
 +    "apiUser": "API User",
 +    "apiSecret": "API Secret",
 +    "models": "Models (comma-separated)",
-     "ipQuery": "IP Geolocation Query",
+     "uploadIpManagement": "Upload IP Management",
+     "uploadIpTooltip": "<ul class=\"tooltip-help-list\"><li>With recording off, new uploads have no saved IP address or location and don’t count toward IP totals in User Management</li><li>Existing records stay intact and IP blocks remain in effect</li><li>Location lookup sends the uploader’s IP address to the API you configure</li></ul>",
+     "recordUploadIp": "Record Upload IP",
 diff --git a/src/locales/zh-CN.json b/src/locales/zh-CN.json
-index 0897656..814b4e1 100644
+index 1b55dc7..cb3ced6 100644
 --- a/src/locales/zh-CN.json
 +++ b/src/locales/zh-CN.json
-@@ -699,3 +699,3 @@
+@@ -739,12 +739,15 @@
+     "adminPassword": "密码",
+     "apiTokenManagement": "API Token 管理",
      "imageReview": "图像审查",
 -    "imageReviewTooltip": "仅对非分块上传文件生效，支持 nsfwjs 和 moderatecontent.com 渠道",
 +    "imageReviewTooltip": "仅对非分块上传文件生效，支持 nsfwjs、moderatecontent.com 和 Sightengine 渠道",
      "enableReview": "开启审查",
-@@ -705,2 +705,5 @@
+     "reviewChannel": "审查渠道",
+     "reviewChannelPlaceholder": "请选择审查渠道",
+     "apiKey": "API Key",
      "apiPath": "API 路径",
 +    "apiUser": "API 用户",
 +    "apiSecret": "API 密钥",
 +    "models": "模型（逗号分隔）",
-     "ipQuery": "IP 归属地查询",
+     "uploadIpManagement": "上传 IP 管理",
+     "uploadIpTooltip": "<ul class=\"tooltip-help-list\"><li>关闭记录后，新上传的文件不保存 IP 和归属地，也不计入用户管理中的 IP 上传统计</li><li>已有记录和 IP 封禁不受影响</li><li>开启归属地查询后，图床会将上传者的 IP 发送到你配置的 API</li></ul>",
+     "recordUploadIp": "记录上传 IP",

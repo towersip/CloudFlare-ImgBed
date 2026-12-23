@@ -22,10 +22,12 @@ npm test
 npm run build
 ```
 
-Replace this repository's `frontend-dist/` with the complete generated `dist/`
-directory, including hashed assets, source maps and compressed files. Do not mix
-different builds. Keep the patch when updating the frontend source revision and
-check the security settings page after rebuilding.
+The Docker image build does this automatically: the `frontend` stage in the
+`Dockerfile` clones the Sanyue-ImgHub tag matching `APP_VERSION`, applies
+`sightengine.patch`, and builds `dist/` into the image. The committed
+`frontend-dist/` may therefore lag behind; it is only a fallback for
+non-Docker deployments. Keep the patch when updating the frontend source
+revision and check the security settings page after rebuilding.
 
 The main repository backend and the frontend assets above are both
 synchronized with upstream release `v2.7.10`
